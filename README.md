@@ -136,10 +136,21 @@ when necessary. Razer Synapse uses its interactive installer.
   newly created Windows users inherit it.
 - The included image in `Deployment\Branding` is copied to
   `C:\ProgramData\ExpertRadiology\Branding`, applied immediately to the current
-  desktop, seeded for new Windows profiles, and configured as the managed
-  lock/sign-in image. Windows 11 Enterprise and Education honor the managed
-  lock/sign-in policy most consistently; behavior can vary on unmanaged Pro
-  editions.
+  desktop, and seeded for new Windows desktop profiles. The lock screen is
+  also set directly for the user running deployment through the Windows
+  personalization API, with Windows Spotlight rotation disabled for that user.
+  A unique lock-screen image filename is used when changing the picture, as
+  required by the API. Setup checks the current lock-screen image contents
+  instead of trusting the policy registry value alone.
+- The managed lock/sign-in policy is retained for Enterprise, Education, and
+  Server editions. That policy does not enforce the lock screen on standard
+  Windows Pro. On Pro, run deployment in each intended user's signed-in session
+  (elevating as that same user); running it as another administrator changes
+  that administrator's lock screen. Other existing Pro profiles and future
+  profiles do not inherit the per-user lock-screen change automatically.
+- After applying the updated deployment, press **Win + L** to check the lock
+  screen. Conflicting domain or MDM personalization policies may require an
+  administrator to update the central policy.
 - Windows OEM support information is configured with manufacturer **Expert
   Radiology**, phone **(415) 900-2000**, and online support URL
   **https://www.expertradiology.com/**. Windows controls the labels and their
